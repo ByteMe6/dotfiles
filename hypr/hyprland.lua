@@ -26,6 +26,15 @@ hl.config({
     },
 
     decoration = {
+        wobble = {
+            enabled = true,
+            mesh = 6,
+            stiffness = 400,
+            damping = 10,
+            mass = 0.62,
+            intensity = 0.08
+        },
+
         rounding       = 10,
         rounding_power = 2,
 

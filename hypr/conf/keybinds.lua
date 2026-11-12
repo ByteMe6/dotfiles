@@ -33,11 +33,6 @@ hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
 -- hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"))  -- dwindle only; see conf/spotify.lua
 hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen())
 
--- Quit Hyprland. Was SUPER + M in the old config, but conf/spotify.lua rebinds
--- SUPER + M, so it lives on SUPER + SHIFT + M now.
-hl.bind(mainMod .. " + SHIFT + M",
-    hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"))
-
 -- Focus
 hl.bind(mainMod .. " + left",  hl.dsp.focus({ direction = "l" }))
 hl.bind(mainMod .. " + right", hl.dsp.focus({ direction = "r" }))
@@ -50,6 +45,45 @@ for i = 1, 10 do
     hl.bind(mainMod .. " + " .. key,             hl.dsp.focus({ workspace = i }))
     hl.bind(mainMod .. " + SHIFT + " .. key,     hl.dsp.window.move({ workspace = i }))
 end
+
+-- side mouse buttons: switch workspaces
+-- hl.bind(mainMod .. "+ mouse:275", hl.dsp.focus({ workspace = "e-1" }))
+-- hl.bind(mainMod .. "+ mouse:276", hl.dsp.focus({ workspace = "e+1" }))
+-- классы окон, которым отдаём боковые кнопки
+
+
+local passthrough_exact = {
+--  ["firefox"] = true,
+  ["chromium"] = true,
+--  ["zen"] = true,
+}
+
+local passthrough_prefix = {
+  "Minecraft",
+}
+
+local function is_passthrough(class)
+  if not class then return false end
+  if passthrough_exact[class] then return true end
+  for _, p in ipairs(passthrough_prefix) do
+    if class:find(p, 1, true) == 1 then return true end
+  end
+  return false
+end
+
+local function side_btn(ws)
+  return function()
+    local w = hl.get_active_window()
+    if w and is_passthrough(w.class) then
+      return { ok = false }
+    end
+    hl.dispatch(hl.dsp.focus({ workspace = ws }))
+  end
+end
+
+hl.bind("mouse:275", side_btn("e-1"), { auto_consuming = true })
+hl.bind("mouse:276", side_btn("e+1"), { auto_consuming = true })
+
 
 -- Special workspace (scratchpad)
 hl.bind(mainMod .. " + S",         hl.dsp.workspace.toggle_special("magic"))

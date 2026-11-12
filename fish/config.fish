@@ -3,6 +3,8 @@ if status is-interactive
     set -g fish_greeting
 
     # Aliases
+    alias ?="tldr"
+
     alias sound="GDK_BACKEND=x11 pavucontrol"
     alias record='wf-recorder -f /tmp/tmp.mkv && ffmpeg -y -i /tmp/tmp.mkv -c:v libx264 ~/Videos/recording_(date +%Y%m%d_%H%M%S).mp4 && rm /tmp/tmp.mkv'
     alias f="fastfetch"

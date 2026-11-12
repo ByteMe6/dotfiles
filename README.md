@@ -93,6 +93,10 @@ nothing is fullscreen so it never fires mid-game:
 `ENG`/`RU`/`UA`; `waybar/scripts/lang.sh` reads the live list from `hyprctl` and anchors a Rofi picker
 under the indicator.
 
+**Side mouse buttons switch workspaces.** `mouse:275` / `mouse:276` move to the previous/next
+workspace, but not while `chromium` or `Minecraft` is focused — those keep the buttons for
+themselves (`hypr/conf/keybinds.lua`).
+
 ---
 
 ## Keybinds
@@ -127,7 +131,6 @@ under the indicator.
 | <kbd>Super</kbd>+<kbd>←↑↓→</kbd> | focus |
 | <kbd>Super</kbd>+<kbd>1…0</kbd> | workspace |
 | <kbd>Super</kbd>+<kbd>Shift</kbd>+<kbd>1…0</kbd> | move to workspace |
-| <kbd>Super</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd> | exit Hyprland |
 
 </td><td valign="top">
 
