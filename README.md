@@ -18,9 +18,9 @@ Hyprland · Waybar · Rofi · Kitty · Fish · Eww · Mako · Matugen
 
 <br>
 
-![showcase](pics/showcase.gif)
+![Terminal preview](pics/shot-terminal.png)
 
-<sub>Full quality: <a href="pics/Showcase.mp4"><code>pics/Showcase.mp4</code></a></sub>
+<sub>kitty + fish + fastfetch</sub>
 
 </div>
 
@@ -30,18 +30,12 @@ Hyprland · Waybar · Rofi · Kitty · Fish · Eww · Mako · Matugen
 
 <table>
 <tr>
-<td width="50%"><img src="pics/shot-terminal.png" alt="kitty + fastfetch"></td>
-<td width="50%"><img src="pics/shot-rofi.png" alt="rofi launcher"></td>
+<td width="50%"><img src="pics/shot-wifi.png" alt="Eww Wi-Fi network switcher"></td>
+<td width="50%"><img src="pics/shot-brightness.png" alt="Eww brightness slider"></td>
 </tr>
 <tr>
-<td align="center"><sub>kitty + fish + fastfetch</sub></td>
-<td align="center"><sub>rofi — Apps / Calc / Files / Windows</sub></td>
-</tr>
-<tr>
-<td colspan="2"><img src="pics/shot-brightness.png" alt="eww brightness slider"></td>
-</tr>
-<tr>
-<td colspan="2" align="center"><sub>eww brightness popup — external monitor over DDC/CI</sub></td>
+<td align="center"><sub>Eww — Wi-Fi networks, refresh and signal strength</sub></td>
+<td align="center"><sub>Eww brightness popup — external monitor over DDC/CI</sub></td>
 </tr>
 </table>
 
@@ -55,7 +49,7 @@ Hyprland · Waybar · Rofi · Kitty · Fish · Eww · Mako · Matugen
 | **Wallpaper** | hyprpaper | |
 | **Bar** | Waybar | grouped modules, mpris, DDC brightness button, XKB menu |
 | **Launcher** | Rofi | `drun` + `calc` + `filebrowser` + `window`, tabbed |
-| **Widgets** | Eww | brightness slider popup |
+| **Widgets** | Eww | Wi-Fi network picker and brightness popup |
 | **Terminal** | Kitty | `background_opacity 0.5`, JetBrains Mono NL |
 | **Shell** | Fish | fastfetch on interactive start |
 | **Notifications** | Mako | per-app rules |
@@ -80,22 +74,16 @@ reload_command = 'pkill -USR2 waybar'
 `waybar/style.css` holds the structure plus fallback colours, then `@import "theme.css"` so the
 generated palette wins. Change wallpaper → bar re-tints, no restart.
 
-**DualSense as a launcher.** `controller-wofi.py` reads the raw evdev device, and only acts when
-nothing is fullscreen so it never fires mid-game:
-
-| Button | Action |
-|---|---|
-| Options | `wofi --show drun` |
-| ○ | close it |
-| PS | `steam -tenfoot` |
+**Wi-Fi panel.** Click the Waybar network module to toggle the Eww panel. It lists nearby networks
+with signal/security indicators and connects through NetworkManager; network names are deliberately
+not included in this repository's screenshots.
 
 **Three keyboard layouts.** `us,ru,ua` on <kbd>Ctrl</kbd>+<kbd>Space</kbd>. The Waybar module shows
 `ENG`/`RU`/`UA`; `waybar/scripts/lang.sh` reads the live list from `hyprctl` and anchors a Rofi picker
 under the indicator.
 
 **Side mouse buttons switch workspaces.** `mouse:275` / `mouse:276` move to the previous/next
-workspace, but not while `chromium` or `Minecraft` is focused — those keep the buttons for
-themselves (`hypr/conf/keybinds.lua`).
+workspace (`hypr/conf/keybinds.lua`).
 
 ---
 
@@ -105,20 +93,6 @@ themselves (`hypr/conf/keybinds.lua`).
 
 <table>
 <tr><td valign="top">
-
-**Apps**
-
-| Keys | |
-|---|---|
-| <kbd>Super</kbd>+<kbd>Return</kbd> / <kbd>C</kbd> | kitty |
-| <kbd>Super</kbd>+<kbd>Tab</kbd> | rofi |
-| <kbd>Super</kbd>+<kbd>E</kbd> | dolphin |
-| <kbd>Super</kbd>+<kbd>D</kbd> | zen-browser |
-| <kbd>Super</kbd>+<kbd>T</kbd> | telegram |
-| <kbd>Super</kbd>+<kbd>Y</kbd> | spotify |
-| <kbd>Alt</kbd>+<kbd>3</kbd> / <kbd>5</kbd> | flameshot |
-
-</td><td valign="top">
 
 **Window & workspace**
 
@@ -139,9 +113,6 @@ themselves (`hypr/conf/keybinds.lua`).
 | Keys | |
 |---|---|
 | <kbd>Super</kbd>+<kbd>S</kbd> | magic scratchpad |
-| <kbd>Super</kbd>+<kbd>`</kbd> | spotify scratchpad |
-| <kbd>Super</kbd>+<kbd>M</kbd> | send to spotify pad |
-| <kbd>Super</kbd>+<kbd>O</kbd> | obsidian workspace (41) |
 | <kbd>F7</kbd> / <kbd>F8</kbd> | monitor brightness (DDC) |
 | <kbd>Ctrl</kbd>+<kbd>Space</kbd> | cycle kb layout |
 | `XF86Audio*` | pamixer / playerctl |
@@ -160,20 +131,20 @@ dotfiles/
 ├── hypr/
 │   ├── hyprland.lua          # entry point
 │   ├── conf/*.lua            # env, monitors, input, workspaces,
-│   │                         # windowrules, keybinds, spotify, autostart
+│   │                         # windowrules, keybinds, autostart
 │   ├── hyprlang-backup/      # pre-Lua config, kept as a fallback
 │   ├── hyprpaper.conf
 │   └── check-config.sh
 ├── waybar/       config, style.css, theme.css (generated), scripts/
 ├── rofi/         config.rasi  (+ an old wofi theme under rofi/wofi/)
-├── eww/          eww.yuck, eww.scss, scripts/  ← DDC brightness
+├── eww/          eww.yuck, eww.scss, scripts/  ← Wi-Fi + DDC brightness
 ├── matugen/      config.toml, templates/
 ├── kitty/        kitty.conf, themes/
 ├── fish/         config.fish, conf.d/
 ├── fastfetch/    config.jsonc + logo
 ├── mako/  swaylock/  wofi/
 ├── controller-wofi.py        # DualSense → launcher (lives in ~/.local/bin)
-└── pics/                     # wallpapers + showcase recording
+└── pics/                     # wallpapers + sanitized UI previews
 ```
 
 Note: the directory is `conf/`, **not** `conf.d/` — Lua's `require()` treats `.` as a path separator,
@@ -198,19 +169,15 @@ install -Dm755 controller-wofi.py ~/.local/bin/controller-wofi.py
 
 Packages: **[DEPENDENCIES.md](DEPENDENCIES.md)**.
 
-`hypr/check-config.sh` runs `hyprctl reload` (it still audits the old `conf.d/*.conf` tree).
+`hypr/check-config.sh` is a helper for checking/reloading the Hyprland configuration.
 
 ---
 
-## Notes to self
+## Local customization
 
-- `.gitignore` is an allowlist. New top-level dirs need an explicit `!dir/` line.
-- `hypr/conf/autostart.lua` and `hypr/hyprpaper.conf` hold absolute `/home/samedy/…` paths.
-- `swaylock/config` points at `/home/byteme/pics/yellow.jpg` — stale user, stale wallpaper.
-- `hypr/conf/spotify.lua` binds <kbd>Super</kbd>+<kbd>J</kbd> to `UserScripts/smart-close.sh`, which
-  doesn't exist — no-op.
-- `waybar/config` says `"position": "down"`, not a valid Waybar value; that's why the bar renders on top.
-- `fish/config.fish` points the Kitty logo at `~/pics/torfinFaceFastfetch.png`, outside this repo.
+Machine-specific paths, monitor settings and private application shortcuts may need adjusting
+before installation. Personal network names and application windows are intentionally excluded
+from the screenshots.
 
 ---
 

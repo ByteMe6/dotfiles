@@ -5,7 +5,7 @@ Arch / `pacman`. Adjust names for other distros.
 ## Core
 
 ```bash
-sudo pacman -S hyprland hyprpaper waybar rofi-wayland rofi-calc wofi \
+sudo pacman -S hyprland hyprpaper waybar rofi-wayland rofi-calc wofi networkmanager \
                kitty fish mako swaylock eww fastfetch
 ```
 
@@ -16,7 +16,8 @@ sudo pacman -S hyprland hyprpaper waybar rofi-wayland rofi-calc wofi \
 | `waybar` | needs the `mpris` module |
 | `rofi-wayland` + `rofi-calc` | `rofi/config.rasi` — `calc` mode |
 | `wofi` | launched by `controller-wofi.py` |
-| `eww` | `eww/eww.yuck` brightness popup |
+| `eww` | Wi-Fi network picker and brightness popup |
+| `networkmanager` | Wi-Fi panel uses `nmcli` to scan and connect |
 
 ## Helpers called by the configs
 
