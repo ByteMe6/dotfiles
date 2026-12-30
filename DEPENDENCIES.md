@@ -18,11 +18,12 @@ sudo pacman -S hyprland hyprpaper waybar rofi-wayland rofi-calc wofi networkmana
 | `wofi` | launched by `controller-wofi.py` |
 | `eww` | Wi-Fi network picker and brightness popup |
 | `networkmanager` | Wi-Fi panel uses `nmcli` to scan and connect |
+| `python` + `libnotify` | Wi-Fi list parsing and connection failure notifications |
 
 ## Helpers called by the configs
 
 ```bash
-sudo pacman -S pamixer playerctl ddcutil brightnessctl jq flameshot \
+sudo pacman -S python libnotify pamixer playerctl ddcutil brightnessctl jq flameshot \
                dolphin pavucontrol python-evdev papirus-icon-theme
 ```
 

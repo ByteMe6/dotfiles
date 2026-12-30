@@ -1,8 +1,8 @@
 <div align="center">
 
-# `samedy/dotfiles`
+# Hyprland · Arch Linux
 
-**Hyprland on Arch — configured in Lua, coloured by the wallpaper.**
+Lua configuration · Wallpaper colours by Matugen
 
 <samp>
 Hyprland · Waybar · Rofi · Kitty · Fish · Eww · Mako · Matugen
@@ -18,20 +18,27 @@ Hyprland · Waybar · Rofi · Kitty · Fish · Eww · Mako · Matugen
 
 <br>
 
-![Terminal preview](pics/shot-terminal.png)
+<a href="pics/Showcase.mp4"><img src="pics/showcase.gif" width="800" alt="Desktop tour: Waybar, Wi-Fi, brightness, Rofi and tiled Kitty terminals"></a>
 
-<sub>kitty + fish + fastfetch</sub>
+**[Watch the full tour · 1080p MP4 · 21 s](https://raw.githubusercontent.com/ByteMe6/dotfiles/master/pics/Showcase.mp4)** · [Setup](#install) · [Keybinds](#keybinds)
 
 </div>
 
 ---
 
-## Look
+## Desktop
+
+![Two tiled Kitty windows running cmatrix and fastfetch](pics/shot-split.png)
 
 <table>
 <tr>
-<td width="50%"><img src="pics/shot-wifi.png" alt="Eww Wi-Fi network switcher"></td>
-<td width="50%"><img src="pics/shot-brightness.png" alt="Eww brightness slider"></td>
+<td width="50%"><img src="pics/shot-terminal.png" alt="Kitty with Fastfetch"></td>
+<td width="50%"><img src="pics/shot-rofi.png" alt="Rofi menu"></td>
+</tr>
+<tr><td align="center">Kitty · Fish · Fastfetch</td><td align="center">Rofi · demo menu</td></tr>
+<tr>
+<td align="center"><img width="320" src="pics/shot-wifi.png" alt="Eww Wi-Fi network switcher"></td>
+<td align="center"><img width="320" src="pics/shot-brightness.png" alt="Eww brightness slider"></td>
 </tr>
 <tr>
 <td align="center"><sub>Eww — Wi-Fi networks, refresh and signal strength</sub></td>
@@ -61,8 +68,7 @@ Hyprland · Waybar · Rofi · Kitty · Fish · Eww · Mako · Matugen
 
 ## Notable
 
-**Colours follow the wallpaper.** Matugen renders `matugen/templates/waybar.css` → `waybar/theme.css`
-and signals Waybar to reload live:
+**Colours follow the wallpaper.** Run `matugen image /path/to/wallpaper.png` to regenerate the Waybar, Eww and Rofi palettes. Set the matching wallpaper in `hypr/hyprpaper.conf`.
 
 ```toml
 [templates.waybar]
@@ -74,9 +80,7 @@ reload_command = 'pkill -USR2 waybar'
 `waybar/style.css` holds the structure plus fallback colours, then `@import "theme.css"` so the
 generated palette wins. Change wallpaper → bar re-tints, no restart.
 
-**Wi-Fi panel.** Click the Waybar network module to toggle the Eww panel. It lists nearby networks
-with signal/security indicators and connects through NetworkManager; network names are deliberately
-not included in this repository's screenshots.
+**Wi-Fi panel.** Click the network icon to open Eww. The active network appears first, followed by nearby networks sorted by signal. Click a saved network to connect or the active one to disconnect. For a new secured network, set up the password in NetworkManager first. The tour uses sample network names and a curated Rofi menu.
 
 **Three keyboard layouts.** `us,ru,ua` on <kbd>Ctrl</kbd>+<kbd>Space</kbd>. The Waybar module shows
 `ENG`/`RU`/`UA`; `waybar/scripts/lang.sh` reads the live list from `hyprctl` and anchors a Rofi picker
@@ -90,6 +94,8 @@ workspace (`hypr/conf/keybinds.lua`).
 ## Keybinds
 
 `mainMod` = <kbd>Super</kbd>
+
+<kbd>Super</kbd> + <kbd>Return</kbd> opens Kitty, <kbd>Super</kbd> + <kbd>Tab</kbd> opens Rofi, and <kbd>Super</kbd> + <kbd>E</kbd> opens Dolphin.
 
 <table>
 <tr><td valign="top">
@@ -161,7 +167,7 @@ git clone https://github.com/ByteMe6/dotfiles ~/dotfiles
 cd ~/dotfiles
 
 for d in hypr waybar rofi eww matugen kitty fish fastfetch mako swaylock wofi; do
-    ln -sfn "$PWD/$d" ~/.config/"$d"
+    ln -sT "$PWD/$d" ~/.config/"$d"
 done
 
 install -Dm755 controller-wofi.py ~/.local/bin/controller-wofi.py
@@ -169,7 +175,7 @@ install -Dm755 controller-wofi.py ~/.local/bin/controller-wofi.py
 
 Packages: **[DEPENDENCIES.md](DEPENDENCIES.md)**.
 
-`hypr/check-config.sh` is a helper for checking/reloading the Hyprland configuration.
+Existing config directories are skipped with an error. Back them up before replacing them. The active Lua configuration starts at `hypr/hyprland.lua`; `hypr/check-config.sh` checks the legacy configuration.
 
 ---
 
