@@ -84,7 +84,7 @@
   "network": {
     "format-wifi": "{icon} {essid}",
     "max-length": 28,
-    "format-ethernet": " ",
+    "format-ethernet": "󰈀 ",
     "format-disconnected": "󰌙 ",
     "tooltip-format": "{icon} {essid}",
     "format-icons": [
@@ -97,6 +97,7 @@
     "on-click": "~/.config/eww/scripts/wifi-toggle.sh",
     "on-click-right": "bash ~/.config/hypr/scripts/rofiwifi.sh"
   },
+
   "battery": {
     "on-click": "bash ~/.config/hypr/scripts/actioncenter.sh",
     "states": {
@@ -129,6 +130,7 @@
       "󰁹"
     ]
   },
+
 "pulseaudio": {
     "format": "{icon} {volume}%",
     "format-muted": "󰝟  {volume}%",
@@ -210,8 +212,9 @@
     "orientation": "horizontal",
     "modules": [
       "pulseaudio",
-      "network",
-      "backlight"
+      "network"
+      // This is a comment
+      /* "backlight" */
     ]
   },
   "group/mediaPlayer": {
