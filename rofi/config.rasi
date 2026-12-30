@@ -3,6 +3,11 @@
 configuration {
     show-icons:          true;
     icon-theme:          "Papirus";
+    fallback-icon-themes: "Adwaita,breeze,hicolor";
+    application-fallback-icon: "application-x-executable";
+    drun { fallback-icon: "application-x-executable"; }
+    window { fallback-icon: "preferences-system-windows"; }
+    filebrowser { fallback-icon: "text-x-generic"; }
     drun-display-format: "{name}";
     disable-history:     false;
     modi:                "drun,calc,filebrowser,window";
@@ -50,7 +55,7 @@ prompt { enabled: false; }
 
 icon-search {
     expand:         false;
-    filename:       "search";
+    filename:       "system-search";
     vertical-align: 0.5;
     size:           1em;
     text-color:     @fg-dim;
@@ -95,6 +100,7 @@ element, element-text, element-icon {
 }
 
 element {
+    children:     [element-icon, element-text];
     padding:      8px 10px;
     spacing:      12px;
     orientation:  horizontal;
@@ -122,6 +128,7 @@ element selected active {
 }
 
 element-icon {
+    expand:         false;
     size:           1.4em;
     vertical-align: 0.5;
 }
